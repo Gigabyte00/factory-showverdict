@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Terms of Service`,
     description: `Terms of service for ${site.name}. Usage terms, disclaimers, and legal information.`,
-    alternates: { canonical: `${site.domain}/terms` },
+    alternates: { canonical: '/terms' },
   };
 }
 

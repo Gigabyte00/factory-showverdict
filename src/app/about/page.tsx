@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `${site.domain}/about` },
+    alternates: { canonical: '/about' },
   };
 }
 

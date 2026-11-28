@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Privacy Policy`,
     description: `Privacy policy for ${site.name}. How we collect, use, and protect your information.`,
-    alternates: { canonical: `${site.domain}/privacy` },
+    alternates: { canonical: '/privacy' },
   };
 }
 

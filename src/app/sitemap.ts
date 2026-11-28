@@ -51,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    { url: baseUrl + '/blog/google-tv-streamer-4k-review', lastModified: new Date('2026-11-28T21:00:00Z') },
     // Bespoke tools
     {
       url: `${baseUrl}/tools/sports-streaming-finder`,

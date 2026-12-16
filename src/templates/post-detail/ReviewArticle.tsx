@@ -387,7 +387,7 @@ export default function ReviewArticle({
                           const sep = href.includes('?') ? '&' : '?';
                           const utmHref = `${href}${sep}utm_source=blog&utm_medium=affiliate&utm_campaign=${post.slug}`;
                           return (
-                            <a href={utmHref} target="_blank" rel="noopener sponsored" {...props}>
+                            <a data-placement="article-inline" href={utmHref} target="_blank" rel="noopener sponsored" {...props}>
                               {children}
                             </a>
                           );

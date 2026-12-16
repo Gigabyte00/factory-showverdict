@@ -57,6 +57,7 @@ function affiliateLinkComponents(slug: string) {
         const sep = href.includes('?') ? '&' : '?';
         return (
           <a
+            data-placement="article-inline"
             href={`${href}${sep}utm_source=blog&utm_medium=affiliate&utm_campaign=${slug}`}
             target="_blank"
             rel="noopener sponsored"

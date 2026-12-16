@@ -58,6 +58,7 @@ export function TopBuyBox({ offers, postSlug, noticeFirst = false }: { offers: T
           <li key={o.slug} className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-semibold line-clamp-2">{shortName(o.name)}</p>
             <a
+              data-placement="article-topbox"
               href={`/go/${o.slug}?${query}`}
               target="_blank"
               rel="nofollow sponsored noopener"

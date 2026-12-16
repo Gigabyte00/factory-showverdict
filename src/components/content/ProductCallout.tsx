@@ -20,6 +20,7 @@ interface ProductCalloutProps {
   href: string;
   /** CTA button text */
   ctaText?: string;
+  noticeFirst?: boolean;
   /** Badge text (e.g., "Editor's Pick", "Best Value", "Top Rated") */
   badge?: string;
   /** Additional CSS classes */
@@ -52,6 +53,7 @@ export function ProductCallout({
   highlights,
   href,
   ctaText = 'View Deal',
+  noticeFirst = false,
   badge = "Editor's Pick",
   className,
 }: ProductCalloutProps) {
@@ -124,6 +126,11 @@ export function ProductCallout({
             </ul>
           )}
 
+          {noticeFirst && (
+            <p className="mb-3 text-sm text-foreground">
+              We may earn a commission if you sign up through this link. As an Amazon Associate I earn from qualifying purchases.
+            </p>
+          )}
           {/* CTA */}
           <Button asChild size="sm">
             <a href={href} rel="noopener sponsored">
@@ -134,10 +141,11 @@ export function ProductCallout({
         </div>
       </div>
 
-      {/* Disclosure */}
-      <p className="text-[10px] text-muted-foreground/50 mt-3">
-        We may earn a commission if you make a purchase through our links.
-      </p>
+      {!noticeFirst && (
+        <p className="text-[10px] text-muted-foreground/50 mt-3">
+          We may earn a commission if you make a purchase through our links.
+        </p>
+      )}
     </div>
   );
 }

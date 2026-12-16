@@ -11,6 +11,7 @@ interface StickyMobileBuyBarProps {
   maxRating?: number;
   affiliateUrl: string;
   ctaLabel?: string;
+  noticeFirst?: boolean;
 }
 
 /**
@@ -22,6 +23,7 @@ export function StickyMobileBuyBar({
   productName,
   affiliateUrl,
   ctaLabel = 'Check Price',
+  noticeFirst = false,
 }: StickyMobileBuyBarProps) {
   // AMZ-2 sticky-buybar 2026-10-11: price/rating props are accepted but never rendered (Amazon Policies 2(b)/6(t)).
   const [visible, setVisible] = useState(false);
@@ -47,6 +49,9 @@ export function StickyMobileBuyBar({
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0)' }}
       aria-hidden={!visible}
     >
+      {noticeFirst && (
+        <p className="px-3 pt-2 text-sm text-foreground">We may earn a commission if you buy through this link.</p>
+      )}
       <div className="flex items-center gap-3 px-3 py-2.5">
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold">{productName}</div>

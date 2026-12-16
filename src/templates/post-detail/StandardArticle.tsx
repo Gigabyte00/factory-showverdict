@@ -298,6 +298,9 @@ export default async function StandardArticle({
                   {/* Featured Product Callout */}
                   {post.metadata?.featuredProduct && (
                     <ProductCallout
+                      noticeFirst={site.id === 'e5662275-9df0-4d1c-8bc5-e85c78dfc61a' && (
+                        (post.id === '4a92478e-c93f-460a-bb2e-7b0ae00565e7' && post.slug === 'best-action-shows-amazon-prime-video-2026')
+                      )}
                       name={post.metadata.featuredProduct.name}
                       description={post.metadata.featuredProduct.description}
                       image={post.metadata.featuredProduct.image}

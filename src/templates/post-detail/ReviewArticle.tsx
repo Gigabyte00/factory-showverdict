@@ -553,6 +553,10 @@ export default function ReviewArticle({
       {/* Sticky mobile buy bar — appears on scroll; desktop hidden via md:hidden */}
       {affiliateUrl && productName && (
         <StickyMobileBuyBar
+          noticeFirst={site.id === 'e5662275-9df0-4d1c-8bc5-e85c78dfc61a' && (
+            (post.id === '249b22c6-d011-47c7-b626-3962619efb4e' && post.slug === 'amazon-echo-show-8-review-dc4lw6') ||
+            (post.id === '7e035f6a-3491-42e3-b9b0-493bf22cb75f' && post.slug === 'a-game-of-thrones-5-book-box-set-review-535529')
+          )}
           productName={productName}
           price={productPrice}
           rating={rating}

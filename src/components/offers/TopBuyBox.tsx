@@ -40,7 +40,7 @@ function shortName(name: string): string {
  * Links /go/<slug> with utm_source=topbox so clicks per placement can be measured; the /go route
  * records utm_* params, never forwards them to the merchant.
  */
-export function TopBuyBox({ offers, postSlug }: { offers: TopBuyBoxOffer[]; postSlug: string }) {
+export function TopBuyBox({ offers, postSlug, noticeFirst = false }: { offers: TopBuyBoxOffer[]; postSlug: string; noticeFirst?: boolean }) {
   if (!offers || offers.length === 0) return null;
   const query = `utm_source=topbox&utm_medium=affiliate&utm_campaign=${encodeURIComponent(postSlug)}`;
   return (
@@ -48,6 +48,11 @@ export function TopBuyBox({ offers, postSlug }: { offers: TopBuyBoxOffer[]; post
       <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Where to buy
       </p>
+      {noticeFirst && (
+        <p className="mb-3 text-sm text-foreground">
+          We may earn a commission if you buy through these links. As an Amazon Associate I earn from qualifying purchases.
+        </p>
+      )}
       <ul className="space-y-3">
         {offers.map((o) => (
           <li key={o.slug} className="flex flex-wrap items-center justify-between gap-3">
@@ -63,9 +68,11 @@ export function TopBuyBox({ offers, postSlug }: { offers: TopBuyBoxOffer[]; post
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-muted-foreground">
-        Affiliate links: we may earn a commission, at no extra cost to you.
-      </p>
+      {!noticeFirst && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          Affiliate links: we may earn a commission, at no extra cost to you.
+        </p>
+      )}
     </aside>
   );
 }

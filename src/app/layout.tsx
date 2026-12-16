@@ -1,3 +1,4 @@
+import { ReaderPrivacy, PrivacyChoices, Measurement } from '@/components/ReaderPrivacy';
 import type { Metadata } from 'next';
 import {
   Inter,
@@ -97,12 +98,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontClasses} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://vwcznzzpfywbehtjitzi.supabase.co" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://plausible.io" />
       </head>
       <body style={{ ...themeVars as React.CSSProperties }}>
+        <ReaderPrivacy gaId={ga4Id}>
         {/* Site-wide JSON-LD: WebSite + Organization structured data — server-rendered for instant crawling */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
             '@context': 'https://schema.org',
@@ -131,15 +130,15 @@ export default function RootLayout({
             ].filter(item => item.name),
         }) }} />
         {ga4Id && (
-          <>
+          <Measurement>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
               strategy="afterInteractive"
             />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{site_slug:'${process.env.SITE_SLUG||""}',niche:'${process.env.SITE_NICHE||""}'});gtag('config','${ga4Id}');document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a[href*="/go/"]');if(!a||!window.gtag)return;var h=a.getAttribute('href')||'';var i=h.indexOf('/go/');if(i<0)return;var rest=h.slice(i+4);var s=rest.split('?')[0].split('#')[0];if(!s)return;var b=(a.dataset&&a.dataset.brand)||s.split('-').slice(0,2).join(' ');var p=(a.dataset&&a.dataset.placement)||'unknown';window.gtag('event','affiliate_click',{event_category:'conversion',affiliate_brand:b,brand:b,placement:p,slug:s});},true);`}
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});gtag('js',new Date());gtag('set',{site_slug:'${process.env.SITE_SLUG||""}',niche:'${process.env.SITE_NICHE||""}'});gtag('config','${ga4Id}');document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a[href*="/go/"]');if(!a||!window.gtag)return;var h=a.getAttribute('href')||'';var i=h.indexOf('/go/');if(i<0)return;var rest=h.slice(i+4);var s=rest.split('?')[0].split('#')[0];if(!s)return;var b=(a.dataset&&a.dataset.brand)||s.split('-').slice(0,2).join(' ');var p=(a.dataset&&a.dataset.placement)||'unknown';window.gtag('event','affiliate_click',{event_category:'conversion',affiliate_brand:b,brand:b,placement:p,slug:s});},true);`}
             </Script>
-          </>
+          </Measurement>
         )}
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:rounded focus:shadow-lg">
           Skip to content
@@ -152,6 +151,7 @@ export default function RootLayout({
         >
           <div className="relative flex min-h-screen flex-col">
             <Header />
+            <PrivacyChoices />
             <main id="main-content" className="flex-1">{children}</main>
             <Footer />
           </div>
@@ -162,7 +162,8 @@ export default function RootLayout({
           {/* Scroll-reveal animations — progressive enhancement, see globals.css */}
           <ScrollReveal />
         </ThemeProvider>
-        <SpeedInsights />
+        <Measurement><SpeedInsights /></Measurement>
+        </ReaderPrivacy>
       </body>
     </html>
   );

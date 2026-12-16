@@ -133,7 +133,7 @@ export function ProductCallout({
           )}
           {/* CTA */}
           <Button asChild size="sm">
-            <a href={href} rel="noopener sponsored">
+            <a data-placement="product-callout" href={href} rel="noopener sponsored">
               {ctaText}
               <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
             </a>

@@ -1,5 +1,7 @@
 'use client';
 
+import { analyticsAllowed } from '@/components/ReaderPrivacy';
+
 import { Button } from '@/components/ui/button';
 import { ExternalLink } from 'lucide-react';
 
@@ -26,6 +28,8 @@ export function OfferButton({ offerId, siteId, affiliateUrl, offerSlug, source =
   const href = offerSlug ? `/go/${offerSlug}` : affiliateUrl;
 
   const handleClick = () => {
+    // The same-site redirect already records its own consented click.
+    if (href.startsWith('/go/') || !analyticsAllowed()) return;
     // Fire-and-forget analytics — keepalive lets it complete during navigation
     try {
       fetch('/api/track-click', {

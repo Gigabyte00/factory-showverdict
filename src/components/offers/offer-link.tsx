@@ -1,5 +1,7 @@
 'use client';
 
+import { analyticsAllowed } from '@/components/ReaderPrivacy';
+
 import { cn } from '@/lib/utils';
 
 interface OfferLinkProps {
@@ -40,6 +42,8 @@ export function OfferLink({
   const href = offerSlug ? `/go/${offerSlug}` : affiliateUrl;
 
   const handleClick = () => {
+    // The same-site redirect already records its own consented click.
+    if (href.startsWith('/go/') || !analyticsAllowed()) return;
     // Fire-and-forget analytics — keepalive lets it complete during navigation
     try {
       fetch('/api/track-click', {

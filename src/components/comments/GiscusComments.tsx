@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 
 interface GiscusCommentsProps {
@@ -28,7 +28,23 @@ interface GiscusCommentsProps {
  * The script auto-theme-switches when `useTheme()` changes by posting a
  * message to the iframe — that's the officially supported pattern.
  */
-export function GiscusComments({ slug, mapping = 'specific' }: GiscusCommentsProps) {
+export function GiscusComments(props: GiscusCommentsProps) {
+  const [requested, setRequested] = useState<string | null>(null);
+  if (!process.env.NEXT_PUBLIC_GISCUS_REPO || !process.env.NEXT_PUBLIC_GISCUS_REPO_ID ||
+    !process.env.NEXT_PUBLIC_GISCUS_CATEGORY || !process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID) return null;
+  if (requested === props.slug) return <EnabledComments {...props} />;
+  return (
+    <section className="my-8" aria-label="Comments">
+      <p>Opening comments connects to Giscus and GitHub for this article.</p>
+      <button type="button" data-comments-load="" className="my-2 rounded border px-4 py-2 underline"
+        onClick={event => { if (event.isTrusted) setRequested(props.slug); }}>
+        Load comments
+      </button>
+    </section>
+  );
+}
+
+function EnabledComments({ slug, mapping = 'specific' }: GiscusCommentsProps) {
   const repo = process.env.NEXT_PUBLIC_GISCUS_REPO;
   const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
   const category = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;

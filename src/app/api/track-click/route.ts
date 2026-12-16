@@ -1,10 +1,11 @@
+import { measurementAllowed, referringPage, speculative } from '@/lib/reader-measurement';
 import { createHash } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase';
 import { rateLimit } from '@/lib/rate-limit';
 
 /**
- * Track affiliate link clicks and redirect to offer URL
+ * Measure a permitted direct link without a second merchant visit
  *
  * POST /api/track-click
  * Body: { offer_id: string, site_id: string, source?: string }
@@ -13,6 +14,7 @@ import { rateLimit } from '@/lib/rate-limit';
  * Records click in offer_clicks table and increments click_count on offer.
  */
 export async function POST(req: NextRequest) {
+  if (speculative(req) || !measurementAllowed(req)) return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
   try {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
     const { allowed } = rateLimit(ip, 30, 60_000);
@@ -49,7 +51,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Gather request metadata
-    const referrer = req.headers.get('referer') ?? '';
+    const referrer = referringPage(req);
     const userAgent = req.headers.get('user-agent') ?? '';
     const ipHash = ip !== 'unknown'
       ? createHash('sha256').update(ip).digest('hex').slice(0, 32)
@@ -96,8 +98,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Redirect to affiliate URL
-    return NextResponse.redirect(affiliateUrl, { status: 302 });
+    // The anchor handles navigation. Never send the background request to a merchant.
+    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     console.error('Track click error:', error);
     return NextResponse.json(

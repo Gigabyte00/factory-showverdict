@@ -290,6 +290,7 @@ export default function ReviewArticle({
                             <Button asChild size="lg">
                               <Link
                                 href={affiliateUrl}
+                                data-placement="review-summary"
                                 target="_blank"
                                 rel="noopener nofollow"
                               >
@@ -391,7 +392,7 @@ export default function ReviewArticle({
                             </a>
                           );
                         }
-                        return <a href={href} {...props}>{children}</a>;
+                        return <a href={href} data-placement={href?.startsWith('https://showverdict.com/go/') ? 'article-inline' : undefined} {...props}>{children}</a>;
                       },
                     }}
                   >

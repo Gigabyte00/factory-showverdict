@@ -392,6 +392,11 @@ export default function ReviewArticle({
                             </a>
                           );
                         }
+                        if (post.slug === 'a-game-of-thrones-5-book-box-set-review-535529' && href === 'https://showverdict.com/go/george-r-r-martin-s-a-game-of-thrones-5-book-boxed-set-song--535529') {
+                          const tokens = new Set((props.rel || '').split(/\s+/).filter(Boolean));
+                          tokens.add('sponsored');
+                          return <a href={href} data-placement="article-inline" {...props} rel={Array.from(tokens).join(' ')}>{children}</a>;
+                        }
                         return <a href={href} data-placement={href?.startsWith('https://showverdict.com/go/') ? 'article-inline' : undefined} {...props}>{children}</a>;
                       },
                     }}
